@@ -2,6 +2,7 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+// Register User
 const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -17,7 +18,6 @@ const registerUser = async (req, res) => {
 
     // Hash password
     const salt = await bcrypt.genSalt(10);
-
     const hashedPassword = await bcrypt.hash(password, salt);
 
     // Create user
@@ -27,7 +27,7 @@ const registerUser = async (req, res) => {
       password: hashedPassword,
     });
 
-    // Generate token
+    // Generate JWT
     const token = jwt.sign(
       {
         id: user._id,
@@ -54,15 +54,12 @@ const registerUser = async (req, res) => {
   }
 };
 
-module.exports = {
-  registerUser,
-};
-
+// Login User
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Check user
+    // Check user exists
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -83,7 +80,7 @@ const loginUser = async (req, res) => {
       });
     }
 
-    // Generate token
+    // Generate JWT
     const token = jwt.sign(
       {
         id: user._id,
@@ -109,6 +106,7 @@ const loginUser = async (req, res) => {
     });
   }
 };
+
 module.exports = {
   registerUser,
   loginUser,

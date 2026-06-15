@@ -1,16 +1,5 @@
 const express = require("express");
-
-const {
-  registerUser,
-} = require("../controllers/authController");
-
 const router = express.Router();
-
-router.post("/register", registerUser);
-
-module.exports = router;
-
-router.post("/login", loginUser);
 
 const {
   registerUser,
@@ -19,6 +8,15 @@ const {
 
 const { protect } = require("../middleware/authMiddleware");
 
+// Register
+router.post("/register", registerUser);
+
+// Login
+router.post("/login", loginUser);
+
+// Current User
 router.get("/me", protect, (req, res) => {
   res.json(req.user);
 });
+
+module.exports = router;
